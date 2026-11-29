@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "audit": "node audit.mjs",
+    "audit:ci": "node audit.mjs --strict",
     "lighthouse": "node lighthouse.mjs",
     "cart": "node cart-behavior.mjs",
     "shell": "node shell-behavior.mjs",
