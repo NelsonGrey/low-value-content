@@ -1,6 +1,7 @@
 // Audits the built site (website/dist) in a real Chrome: full-page screenshots at three widths,
 // axe accessibility violations, horizontal overflow on phones, and the 1280px layout rule.
 // Usage: npm run build --prefix website && cd tools/site-qa && npm install && npm run audit [-- --pages index,shop]
+// Add --strict (CI) to exit 1 when any page has an axe violation, a layout-rule hit, sideways overflow, or a wrapped House name.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -76,3 +77,9 @@ await browser.close();
 server.close();
 fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 2));
 console.log(`\nWrote ${path.relative(process.cwd(), out)}/report.json and screenshots`);
+if (process.argv.includes("--strict")) {
+  const failing = report.filter((e) => e.axe.length || e.layout.length || e.overflow.length || e.wraps.length);
+  for (const e of failing) console.error(`FAIL ${e.page}: axe=${JSON.stringify(e.axe)} layout=${JSON.stringify(e.layout)} overflow=${JSON.stringify(e.overflow)} wraps=${JSON.stringify(e.wraps)}`);
+  if (failing.length) process.exit(1);
+  console.log("strict: all pages clean");
+}
