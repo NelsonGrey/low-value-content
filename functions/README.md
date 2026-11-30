@@ -16,6 +16,12 @@ Stripe Checkout, Printify production, and a Firestore order ledger. Hosting rewr
 `awaiting_payment` → `paid` → `submitting` → `on_hold` → `in_production` → `shipped` → `delivered`.
 Side exits: `payment_failed`, `expired`, `canceled`, `fulfillment_error` (Printify rejected the call; safe to retry automatically), `needs_review` (outcome unknown, or amount mismatch; **a human must check Printify for an order with this external_id before retrying**, because Printify cannot be queried by external ID here).
 
+## Toolchain versions (intentional split)
+
+- Functions run on **Node 22** (the Firebase runtime pinned in `package.json` `engines`) and TypeScript 7.
+- The website builds on **Node 24** and stays on TypeScript 6, because `astro check` does not support TypeScript 7 yet. Revisit when Astro's TS 7 support (`@astrojs/ts-content-mapper`) is stable.
+- Do not share TypeScript source between the two packages without checking both compilers.
+
 ## Setup (per Firebase project)
 
 ```sh

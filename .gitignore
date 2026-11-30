@@ -90,3 +90,6 @@ tools/site-qa/out/
 # Local tax certificate working files and signed copies
 /tmp/pdfs/
 /output/pdf/
+
+# Playwright CLI scratch output
+.playwright-cli/
