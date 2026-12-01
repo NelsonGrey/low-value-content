@@ -9,7 +9,7 @@ import Stripe from "stripe";
  * not this client's. Bump both together with the `stripe` package, never
  * implicitly.
  */
-export const STRIPE_API_VERSION = "2026-10-28.endive" as const;
+export const STRIPE_API_VERSION = "2026-11-18.endive" as const;
 
 /** Value written to `metadata.app` on every Stripe object this service creates. */
 export const STRIPE_APP_NAME = "low-value-content";

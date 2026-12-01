@@ -29,7 +29,7 @@ Preparation is authorized by Mark's November 21 request. Keep `CHECKOUT_ENABLED=
 2. **Live Stripe.**
    - Activate the live account (structure decision in [stripe-standard.md](../engineering/stripe-standard.md)).
    - Verify the actual IDOR Sales/Use Tax registration. Correct the live Illinois Tax account ID; its current masked value ends `707` and may be the LLC file number. Confirm tax settings and the head-office address.
-   - The webhook endpoint `https://lowvaluecontent.com/api/webhooks/stripe` was created Nov 21 with four checkout events. The Dashboard offered `2026-11-18.endive`; the SDK is pinned to `2026-10-28.endive`. Align or verify this version difference before live orders.
+   - The webhook endpoint `https://lowvaluecontent.com/api/webhooks/stripe` was created Nov 21 with four checkout events at `2026-11-18.endive`, which matches the SDK pin (`stripe` 23.2.0). Dev and staging endpoints remain `2026-10-28.endive` until they are recreated.
    - `STRIPE_SECRET_KEY` is a Checkout Sessions Write restricted key. `PRINTIFY_API_TOKEN` and `PRINTIFY_WEBHOOK_SECRET` are stored in Secret Manager. Store the live `STRIPE_WEBHOOK_SECRET` after Cloud Console sign-in.
    - Set the account support email to `support@nelsongrey.com`.
 3. **Prod config.** `functions/.env.low-value-content-prod` is gitignored and has `SITE_URL=https://lowvaluecontent.com`, `PRINTIFY_SHOP_ID=29342324`, `STRIPE_AUTOMATIC_TAX=false`, `CHECKOUT_ENABLED=false`, and `PRINTIFY_AUTO_APPROVE=false`. Only set automatic tax and checkout true after the correct registration is verified and the live tax calculation is tested. Recheck the Printify shop's Manual approval setting immediately before a real order.

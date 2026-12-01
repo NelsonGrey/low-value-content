@@ -1,6 +1,6 @@
 {
   "_comment": "Desired Stripe state for every Nelson Grey product, per environment. Applied by tools/stripe/stripe_reconcile.py. See docs/engineering/stripe-standard.md.",
-  "apiVersion": "2026-10-28.endive",
+  "apiVersion": "2026-11-18.endive",
   "account": {
     "supportEmail": "support@nelsongrey.com",
     "supportUrl": "https://nelsongrey.com/support"
