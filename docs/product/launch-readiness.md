@@ -76,7 +76,7 @@ State key: **Done** (built and checked), **Ready** (I can do it now without a de
 | Shipping decision | Done | Mark decided Nov 23: flat $5.99 per order, US only |
 | Sales-tax collection (nexus, Stripe Tax) | Blocked for live | Checkout sends tax codes (apparel `txcd_99999999`, shipping `txcd_92010001`, tax-exclusive). Sandbox Illinois registrations are active. The live registration's number must be verified against an actual IDOR Sales/Use account before live collection. Other states: accountant. |
 | Stripe live account structure (one account for the LLC, Connect isolated for Wishlist Wizard if needed) | Needs Mark | See `docs/engineering/stripe-standard.md` |
-| Live product catalog and webhook for Low Value Content | Partly done | Least-privilege Checkout key and four-event webhook destination created. Backend and webhook signing secret remain; live checkout stays disabled until tax and policy gates are satisfied. The live webhook is `2026-11-18.endive`, while the SDK is pinned to `2026-10-28.endive`; verify compatibility or align before live orders. |
+| Live product catalog and webhook for Low Value Content | Partly done | Least-privilege Checkout key and four-event webhook destination created. Backend and webhook signing secret remain; live checkout stays disabled until tax and policy gates are satisfied. The live webhook and the SDK are both `2026-11-18.endive` (`stripe` 23.2.0). Dev and staging webhooks remain `2026-10-28.endive` until those endpoints are recreated. |
 | One real live order, then refund | Blocked | After live mode |
 | Printify billing method and spending limit | Needs Mark | Check the funding source before the first real order |
 
